@@ -70,3 +70,41 @@ docker stack rm dac-system
 ```
 
 Para apagar também os dados persistidos, remova explicitamente o volume `dac-system_postgres_data` após a stack ser removida.
+
+## Charge Proxy — contrato SOAP I1
+
+O serviço escuta na porta `8081`. O WSDL é publicado pelo Spring-WS em:
+
+```text
+http://charge-proxy:8081/ws/chargeProxy.wsdl
+```
+
+Em execução local, use `http://localhost:8081/ws/chargeProxy.wsdl`. A operação SOAP é `simularRegistroCobrancaI1`, no namespace `http://dac.projeto.edu.br/proxy/ws`. Ela valida o identificador, o valor positivo com até duas casas decimais e uma descrição de 1 a 200 caracteres. Quando válido, devolve estado interno `REGISTERED` e um protocolo determinístico para a requisição. Não chama o ASAAS.
+
+Exemplo de corpo SOAP 1.1:
+
+```xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:proxy="http://dac.projeto.edu.br/proxy/ws">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <proxy:simularRegistroCobrancaI1Request>
+      <proxy:requestId>smoke-001</proxy:requestId>
+      <proxy:amount>25.90</proxy:amount>
+      <proxy:description>Teste I1</proxy:description>
+    </proxy:simularRegistroCobrancaI1Request>
+  </soapenv:Body>
+</soapenv:Envelope>
+```
+
+Resposta esperada (o protocolo depende dos dados enviados):
+
+```xml
+<simularRegistroCobrancaI1Response xmlns="http://dac.projeto.edu.br/proxy/ws">
+  <requestId>smoke-001</requestId>
+  <status>REGISTERED</status>
+  <protocol>...</protocol>
+</simularRegistroCobrancaI1Response>
+```
+
+Envie para `POST /ws` com `Content-Type: text/xml; charset=utf-8` e `SOAPAction: ""`. Requisições inválidas resultam em SOAP Fault de cliente. Não é necessário configurar credenciais do ASAAS ou SMTP para I1. Webhook permanece `TODO: I2`; Observer permanece `TODO: I3`.

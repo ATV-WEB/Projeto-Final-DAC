@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://dac.projeto.edu.br/proxy/ws" xmlns:tns="http://dac.projeto.edu.br/proxy/ws" elementFormDefault="qualified">
+  <xs:element name="simularRegistroCobrancaI1Request"><xs:complexType><xs:sequence>
+    <xs:element name="requestId" type="xs:string"/><xs:element name="amount" type="xs:decimal"/><xs:element name="description" type="xs:string"/>
+  </xs:sequence></xs:complexType></xs:element>
+  <xs:element name="simularRegistroCobrancaI1Response"><xs:complexType><xs:sequence>
+    <xs:element name="requestId" type="xs:string"/><xs:element name="status" type="xs:string"/><xs:element name="protocol" type="xs:string"/>
+  </xs:sequence></xs:complexType></xs:element>
+</xs:schema>
