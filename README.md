@@ -108,3 +108,20 @@ Resposta esperada (o protocolo depende dos dados enviados):
 ```
 
 Envie para `POST /ws` com `Content-Type: text/xml; charset=utf-8` e `SOAPAction: ""`. Requisições inválidas resultam em SOAP Fault de cliente. Não é necessário configurar credenciais do ASAAS ou SMTP para I1. Webhook permanece `TODO: I2`; Observer permanece `TODO: I3`.
+
+## Charge Manager — API REST I1
+
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+- Endpoint: `POST /api/v1/cobrancas/teste-i1`
+- O manager valida o payload, chama o Charge Proxy por SOAP e grava e consulta o cliente e a cobrança no PostgreSQL via JDBC.
+
+Exemplo:
+
+```bash
+curl -i -X POST http://localhost:8080/api/v1/cobrancas/teste-i1 \
+  -H 'Content-Type: application/json' \
+  -d '{"nome":"Maria Silva","email":"maria@example.com","cpf":"12345678901","valor":25.90,"descricao":"Teste integrado I1"}'
+```
+
+Em sucesso, responde `201 Created` com `clienteId`, dados da cobrança consultada após a gravação, `statusProxy`, `protocoloProxy` e `persistencia: CONFIRMADA`. Payload inválido responde `400`; falha SOAP responde `502`.
