@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: charge-proxy-integration-test
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+
+cxf:
+  path: /services
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -62,7 +62,7 @@ public class OpenApiConfiguration {
 
         return new OpenAPI()
                 .info(new Info().title("Charge Proxy SOAP API").version("I1")
-                        .description("Documentação HTTP do contrato SOAP. WSDL: /ws/chargeProxy.wsdl"))
-                .paths(new Paths().addPathItem("/ws", new PathItem().post(operation)));
+                        .description("Documentação HTTP do contrato JAX-WS SOAP. WSDL: /services/chargeProxy?wsdl"))
+                .paths(new Paths().addPathItem("/services/chargeProxy", new PathItem().post(operation)));
     }
 }

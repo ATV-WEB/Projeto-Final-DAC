@@ -6,9 +6,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.ws.client.WebServiceIOException;
-import org.springframework.ws.client.WebServiceTransportException;
-import org.springframework.ws.soap.client.SoapFaultClientException;
+import jakarta.xml.ws.WebServiceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,7 +22,7 @@ public class ApiExceptionHandler {
         return detail;
     }
 
-    @ExceptionHandler({SoapFaultClientException.class, WebServiceIOException.class, WebServiceTransportException.class})
+    @ExceptionHandler(WebServiceException.class)
     ProblemDetail proxyFailure(Exception exception) {
         log.warn("Falha na chamada SOAP ao Charge Proxy: {}", exception.getMessage(), exception);
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, "Não foi possível concluir a chamada SOAP ao Charge Proxy.");
